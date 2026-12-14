@@ -20,13 +20,15 @@ $(document).ready(function () {
         return;
     }
 
+    var bankAccount;
+
     // Check that the account belongs to the logged-in user, then load its transactions
     $.getJSON("data/profile_" + session.user_id + ".json")
         .then(function (profile) {
-            var owned = profile.bank_accounts.some(function (a) {
+            bankAccount = profile.bank_accounts.filter(function (a) {
                 return String(a.bank_account_id) === accountId;
-            });
-            if (!owned) throw new Error("Account not found");
+            })[0];
+            if (!bankAccount) throw new Error("Account not found");
             return loadAccountTransactions(accountId);
         })
         .then(function (account) {
@@ -34,18 +36,21 @@ $(document).ready(function () {
                 return t.transaction_id === txnId;
             })[0];
             if (!txn) throw new Error("Transaction not found");
-            showDetails(txn, account);
+            showDetails(txn, account, bankAccount);
         })
         .fail(function () {
             showError("We couldn't load this transaction.");
         });
 });
 
-function showDetails(txn, account) {
+function showDetails(txn, account, bankAccount) {
     var deposit = isDeposit(txn);
     var sign = deposit ? "+" : "-";
     var colourClass = deposit ? "deposit" : "withdrawal";
+    var accountName = capitalise(bankAccount.account_type) + " Account";
+    var reference = txn.reference_number || "Not available";
 
+    // Top box: description and date on the left, amount and status on the right
     var $summary = $("<div class='account-summary'></div>").append(
         $("<div class='info'></div>").append(
             $("<h2></h2>").text(txn.description),
@@ -55,19 +60,21 @@ function showDetails(txn, account) {
             $("<strong></strong>").append(
                 $("<span></span>")
                     .addClass(colourClass)
-                    .text(sign + " " + money(txn.amount) + " " + account.currency)
-            )
+                    .text(sign + " $" + money(txn.amount) + " " + account.currency)
+            ),
+            $("<span class='message success'></span>").text("Completed")
         )
     );
 
+    // Details table
     var $table = $("<table class='details'></table>").append(
-        $("<caption></caption>").text("Transaction information"),
+        $("<caption></caption>").text("Summary"),
+        detailRow("Account", accountName + " (" + account.accountId + ")"),
         detailRow("Transaction type", deposit ? "Deposit" : "Withdrawal"),
-        detailRow("Account", account.accountId),
-        detailRow("Transaction ID", txn.transaction_id),
-        detailRow("Description", txn.description),
         detailRow("Transaction date", formatDate(txn.transaction_date)),
-        detailRow("Running balance", money(txn.running_balance) + " " + account.currency)
+        detailRow("Transaction ID", txn.transaction_id),
+        detailRow("Reference number", reference),
+        detailRow("Running balance", "$" + money(txn.running_balance) + " " + account.currency)
     );
 
     $("#details").empty().append($summary, $table);
@@ -78,6 +85,10 @@ function detailRow(label, value) {
         $("<th></th>").text(label),
         $("<td></td>").text(value)
     );
+}
+
+function capitalise(text) {
+    return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 function getQueryParams() {
