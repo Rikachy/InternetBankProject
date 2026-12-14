@@ -1,19 +1,38 @@
-<!DOCTYPE html>
-<html lang="en">
+<html>
 <head>
-    <meta charset="UTF-8">
-    <title>LoginPageToTheBank</title>
-    <script src="js/auth.js"></script>
-    <script src="js/passCheck.js"></script>
+    <title>Maple Bank - Login</title>
+    <link rel="stylesheet" href="styles/stlye.css">
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="scripts/authentication.js"></script>
+    <script src="scripts/passCheck.js"></script>
 </head>
-<body>
-<h1>Bank Login</h1>
+<body class="login">
+<div class="wrapper login-wrapper">
+    <header>
+        <h1>Maple Bank</h1>
+    </header>
 
-<form id="loginForm">
-    <label>User ID <input type="text" id="userId" required></label><br><br>
-    <label>Username <input type="text" id="username" required></label><br><br>
-    <label>Password <input type="password" id="password" required></label><br><br>
-    <button type="submit">Log in</button>
-</form>
+    <section class="login-box">
+        <h2>Sign in</h2>
+
+        <div id="message" class="message error"></div>
+
+        <div class="field">
+            <label for="username">Username</label>
+            <input type="text" id="username">
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <input type="password" id="password">
+        </div>
+
+        <button type="button" id="loginBtn">Login</button>
+    </section>
+
+    <footer>
+        <p>Maple Bank &copy; 2026</p>
+    </footer>
+</div>
 </body>
 </html>
