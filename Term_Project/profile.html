@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Profile - Maple Bank</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="scripts/auth.js"></script>
+    <script src="scripts/profile.js"></script>
+    <style src="styles/style.css"></style>
+</head>
+<body style="display:none;">
+<div class="wrapper">
+    <header>
+        <h1>Maple Bank</h1>
+        <p class="user">Signed in as <span id="username"></span></p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a class="current" href="profile.html">My Accounts</a></li>
+            <li><a href="transfer.html">Transfer</a></li>
+            <li><a class="logout">Sign Out</a></li>
+        </ul>
+    </nav>
+
+    <section class="accounts">
+        <hgroup>
+            <h2 id="welcome"></h2>
+            <h3>Here's your account overview.</h3>
+        </hgroup>
+
+        <article>
+            <h3>My Accounts</h3>
+            <table id="accounts"><tr><td>Loading...</td></tr></table>
+        </article>
+
+        <article>
+            <h3>Recent Activity</h3>
+            <table id="recent">
+                <thead>
+                <tr><th>Date</th><th>Description</th><th>Type</th><th class="amount">Amount (CAD)</th><th class="amount">Balance (CAD)</th></tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+        </article>
+    </section>
+
+    <aside>
+        <section>
+            <h2>User</h2>
+            <p>User ID: <span id="user_id"></span></p>
+            <p>Status: <span id="status" class="capitalize"></span></p>
+        </section>
+        <section>
+            <h2>Quick Actions</h2>
+            <a href="transfer.html">Make a Transfer</a>
+            <a href="transfer.html">Transactions</a>
+            <a class="logout">Sign Out</a>
+        </section>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Maple Bank - Term Project</p>
+    </footer>
+</div>
+</body>
+</html>
