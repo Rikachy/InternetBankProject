@@ -8,7 +8,7 @@ $(document).ready(function () {
             return;
         }
 
-        // 1. Read the list of user IDs from data/users.json
+        // 1. Read the list of user IDs from data/us-ers.json
         // 2. Load each profile file with AJAX
         // 3. Find the profile that matches the username and password
         Promise.resolve($.getJSON("data/users.json"))
