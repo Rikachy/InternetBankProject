@@ -5,6 +5,7 @@ function saveToken(userId, username){
 	var o = {};
 	o.user_id = userId;
 	o.username = username;
+	o.token = makeToken();
 	o.expires = Date.now() + 30 * 60 * 1000;
 	document.cookie = "token=" + JSON.stringify(o) + "; path=/";
 }
@@ -24,6 +25,8 @@ function getToken(){
 			}
 			if(o.expires < Date.now())
 				return null;
+		    if(!o.token)
+                return null;
 			return o;
 		}
 	}
@@ -54,4 +57,8 @@ function checkLogin(onSuccess){
 	}).fail(function(){
 		logout();
 	});
+}
+
+function makeToken(){
+	return Date.now().toString(36) + Math.random().toString(36).substring(2);
 }

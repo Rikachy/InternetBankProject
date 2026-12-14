@@ -15,7 +15,7 @@ $(document).ready(function () {
                 if (String(profile.user_id) === userId &&
                     profile.username === username &&
                     profile.password === password) {
-                    setSession(userId, makeToken());
+                    saveToken(profile.user_id, profile.username);
                     window.location.href = "profile.html";
                 } else {
                     loginFailed();
@@ -28,8 +28,4 @@ $(document).ready(function () {
 function loginFailed() {
     $("#message").text("Invalid user ID, username, or password.");
     $("#password").val("");
-}
-
-function makeToken() {
-    return Date.now().toString(36) + Math.random().toString(36).substring(2);
 }
