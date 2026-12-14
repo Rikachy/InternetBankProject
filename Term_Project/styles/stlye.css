@@ -1,0 +1,441 @@
+/* ==========================================================================
+   Maple Bank - Term Project  (single stylesheet for every page)
+   Style taken from the lecture examples: 940px bordered .wrapper,
+   Georgia, grey text, pink #de6581 accent, grey #aeaca8 nav / footer.
+
+   Page structure:  .wrapper > header, nav, section + aside, footer
+
+   LOGIN ............ <body class="login"> ... .login-box, .field, .message
+   PROFILE .......... section.accounts, table#accounts, table#recent
+   ACCOUNT DETAILS .. .account-summary, .filter, .back-link
+   TRANSFER ......... form.transfer, .form-row, .buttons
+   CONFIRMATION ..... .confirm-banner, .details
+   SHARED ........... .button, .amount, .deposit, .withdrawal, .capitalize,
+                      .message (.error / .success)
+   ========================================================================== */
+
+header, section, footer, aside, nav, article, figure, figcaption, hgroup {
+	display: block;
+}
+
+/* ---------- base ---------- */
+body {
+	color: #666666;
+	background-color: #f9f8f6;
+	font-family: Georgia, Times, serif;
+	line-height: 1.4em;
+	margin: 0px;
+}
+
+.wrapper {
+	width: 940px;
+	margin: 20px auto 20px auto;
+	border: 2px solid #000000;
+	background-color: #ffffff;
+	overflow: auto;
+}
+
+a {
+	color: #de6581;
+	text-decoration: none;
+	cursor: pointer;
+}
+
+a:hover {
+	color: #985d6a;
+}
+
+h1, h2, h3 {
+	font-weight: normal;
+}
+
+h2 {
+	margin: 10px 0px 5px 0px;
+	padding: 0px;
+}
+
+h3 {
+	margin: 0px 0px 10px 0px;
+	color: #de6581;
+}
+
+/* ---------- header / nav / footer ---------- */
+header {
+	height: 90px;
+	padding: 0px 30px;
+	background-color: #de6581;
+	color: #ffffff;
+}
+
+header h1 {
+	margin: 0px;
+	padding-top: 10px;
+	font-size: 32px;
+	line-height: 1.2em;
+}
+
+header .user {
+	margin: 0px;
+	clear: both;
+}
+
+nav, footer {
+	clear: both;
+	color: #ffffff;
+	background-color: #aeaca8;
+	height: 30px;
+}
+
+nav ul {
+	margin: 0px;
+	padding: 5px 0px 5px 30px;
+}
+
+nav li {
+	display: inline;
+	margin-right: 40px;
+}
+
+nav li a {
+	color: #ffffff;
+}
+
+nav li a:hover, nav li a.current {
+	color: #000000;
+}
+
+footer {
+	font-size: 80%;
+	padding: 7px 0px 0px 20px;
+	box-sizing: border-box;
+}
+
+footer p {
+	margin: 0px;
+}
+
+/* ---------- layout: main column + sidebar ---------- */
+section.accounts, section.main {
+	float: left;
+	width: 659px;
+	border-right: 1px solid #eeeeee;
+}
+
+section.accounts hgroup, section.accounts article,
+section.main hgroup, section.main article {
+	padding: 0px 20px;
+}
+
+article {
+	clear: both;
+	overflow: auto;
+	width: 100%;
+	box-sizing: border-box;
+}
+
+hgroup {
+	margin-top: 20px;
+}
+
+aside {
+	width: 230px;
+	float: left;
+	padding: 0px 0px 0px 20px;
+}
+
+aside h2 {
+	padding: 30px 0px 10px 0px;
+	color: #de6581;
+}
+
+aside section a {
+	display: block;
+	padding: 10px;
+	border-bottom: 1px solid #eeeeee;
+}
+
+aside section a:hover {
+	color: #985d6a;
+	background-color: #efefef;
+}
+
+/* ---------- tables ---------- */
+table {
+	width: 100%;
+	border-collapse: collapse;
+	margin-bottom: 20px;
+}
+
+th {
+	background-color: #efefef;
+	text-align: left;
+	padding: 6px 8px;
+}
+
+td {
+	padding: 6px 8px;
+	border-bottom: 1px solid #eeeeee;
+}
+
+td.amount, th.amount {
+	text-align: right;
+}
+
+td.date {
+	white-space: nowrap;
+}
+
+tr:hover td {
+	background-color: #fafafa;
+}
+
+.capitalize {
+	text-transform: capitalize;
+}
+
+/* deposit / withdrawal colouring (use on td.amount or on a span in the Type column) */
+.deposit {
+	color: #2e8b57;
+}
+
+.withdrawal {
+	color: #c0392b;
+}
+
+/* ---------- forms and buttons (login + transfer + filter) ---------- */
+label {
+	color: #666666;
+}
+
+input[type=text], input[type=password], input[type=number], input[type=date], select {
+	font-family: Georgia, Times, serif;
+	font-size: 100%;
+	color: #666666;
+	padding: 6px 8px;
+	border: 1px solid #aeaca8;
+	background-color: #ffffff;
+	box-sizing: border-box;
+}
+
+input:focus, select:focus {
+	outline: none;
+	border-color: #de6581;
+}
+
+button, .button {
+	display: inline-block;
+	font-family: Georgia, Times, serif;
+	font-size: 100%;
+	color: #ffffff;
+	background-color: #de6581;
+	border: 1px solid #de6581;
+	padding: 7px 20px;
+	cursor: pointer;
+}
+
+button:hover, .button:hover {
+	background-color: #985d6a;
+	border-color: #985d6a;
+	color: #ffffff;
+}
+
+button.secondary, .button.secondary {
+	color: #de6581;
+	background-color: #ffffff;
+}
+
+button.secondary:hover, .button.secondary:hover {
+	color: #ffffff;
+	background-color: #985d6a;
+}
+
+/* message box: <div id="message" class="message error"> or "message success" */
+.message {
+	min-height: 25px;
+	padding: 6px 10px;
+	margin-bottom: 12px;
+	border: 1px solid #eeeeee;
+	background-color: #fafafa;
+}
+
+.message:empty {
+	display: none;
+}
+
+.message.error {
+	color: #c0392b;
+	border-color: #c0392b;
+	background-color: #fdf0ee;
+}
+
+.message.success {
+	color: #2e8b57;
+	border-color: #2e8b57;
+	background-color: #eef8f2;
+}
+
+/* ---------- LOGIN page ----------
+   <div class="wrapper login-wrapper"> header, then <section class="login-box"> */
+.login-wrapper {
+	width: 480px;
+}
+
+.login-box {
+	padding: 20px 30px 30px 30px;
+}
+
+.login-box h2 {
+	color: #de6581;
+	margin-bottom: 15px;
+}
+
+.field {
+	margin-bottom: 14px;
+}
+
+.field label {
+	display: block;
+	margin-bottom: 4px;
+}
+
+.field input {
+	width: 100%;
+}
+
+.login-box button {
+	width: 100%;
+	margin-top: 6px;
+}
+
+/* ---------- ACCOUNT DETAILS page ---------- */
+.back-link {
+	display: block;
+	padding: 15px 20px 0px 20px;
+}
+
+.account-summary {
+	overflow: auto;
+	margin: 15px 20px;
+	padding: 10px 15px;
+	border: 1px solid #eeeeee;
+	background-color: #fafafa;
+}
+
+.account-summary .info {
+	float: left;
+}
+
+.account-summary .info h2 {
+	margin: 0px;
+	color: #de6581;
+}
+
+.account-summary .balance {
+	float: right;
+	text-align: right;
+}
+
+.account-summary .balance span {
+	display: block;
+	font-size: 80%;
+}
+
+.account-summary .balance strong {
+	font-size: 150%;
+	font-weight: normal;
+	color: #666666;
+}
+
+/* date filter: <div class="filter"> From <input type=date> To <input type=date> <button> */
+.filter {
+	padding: 5px 0px 15px 0px;
+}
+
+.filter label {
+	margin-left: 10px;
+}
+
+.filter label:first-child {
+	margin-left: 0px;
+}
+
+.filter button {
+	margin-left: 10px;
+	padding: 6px 14px;
+}
+
+/* ---------- TRANSFER page ---------- */
+form.transfer {
+	padding: 0px 20px 20px 20px;
+}
+
+.form-row {
+	overflow: auto;
+	margin-bottom: 14px;
+}
+
+.form-row label {
+	float: left;
+	width: 130px;
+	padding-top: 7px;
+}
+
+.form-row select, .form-row input[type=text], .form-row input[type=number] {
+	width: 380px;
+}
+
+.form-row .hint {
+	margin-left: 130px;
+	font-size: 80%;
+}
+
+.buttons {
+	clear: both;
+	padding-top: 10px;
+}
+
+.buttons button, .buttons .button {
+	margin-right: 10px;
+}
+
+/* ---------- CONFIRMATION page ---------- */
+.confirm-banner {
+	text-align: center;
+	padding: 20px 0px 10px 0px;
+}
+
+.confirm-banner h2 {
+	color: #2e8b57;
+	font-size: 150%;
+}
+
+.details {
+	width: 100%;
+	margin-bottom: 20px;
+	border: 1px solid #eeeeee;
+}
+
+.details caption {
+	text-align: left;
+	color: #ffffff;
+	background-color: #aeaca8;
+	padding: 6px 10px;
+}
+
+.details th {
+	width: 40%;
+	background-color: #ffffff;
+	color: #de6581;
+	font-weight: normal;
+}
+
+.details td, .details th {
+	padding: 6px 10px;
+	border-bottom: 1px solid #eeeeee;
+}
+
+.confirm-code {
+	font-size: 130%;
+	letter-spacing: 2px;
+	color: #de6581;
+}
