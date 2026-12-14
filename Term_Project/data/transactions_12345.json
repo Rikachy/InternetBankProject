@@ -266,7 +266,7 @@
       "transaction_type": "deposit",
       "description": "Monthly salary deposit",
       "amount": 3200.00,
-      "currency": "CAD"
+      "currency": "CAD",
       "account_balance": 8200.00
     },
     {

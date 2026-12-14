@@ -85,7 +85,7 @@ function generateAccountList(){
 
 		var tdId = document.createElement("td");
 		var link = document.createElement("a");
-		link.setAttribute("href", "account_details.html?id=" + accounts[i].id);
+		link.setAttribute("href", "accountTransactions.html?id=" + accounts[i].id);
 		link.innerHTML = accounts[i].id;
 		tdId.appendChild(link);
 
