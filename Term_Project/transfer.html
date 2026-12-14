@@ -1,10 +1,72 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <title>Title</title>
+	<meta charset="utf-8">
+	<title>Transfer - Maple Bank</title>
+	<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+	<script src="scripts/authentication.js"></script>
+	<script src="scripts/transfer.js"></script>
+	<link rel="stylesheet" type="text/css" href="styles/style.css">
 </head>
-<body>
+<body style="display:none;">
+	<div class="wrapper">
+		<header>
+			<h1>Maple Bank</h1>
+			<p class="user">Signed in as <span id="username"></span></p>
+		</header>
 
+		<nav>
+			<ul>
+				<li><a href="profile.html">My Accounts</a></li>
+				<li><a class="current" href="transfer.html">Transfer</a></li>
+				<li><a class="logout">Sign Out</a></li>
+			</ul>
+		</nav>
+
+		<section class="main">
+			<hgroup>
+				<h2>Fund Transfer</h2>
+				<h3>Transfer money between your accounts.</h3>
+			</hgroup>
+
+			<article>
+				<div id="message" class="message error"></div>
+
+				<form class="transfer" id="transferForm" onsubmit="return false;">
+					<div class="form-row">
+						<label for="fromAccount">From account</label>
+						<select id="fromAccount"></select>
+					</div>
+
+					<div class="form-row">
+						<label for="toAccount">To account</label>
+						<select id="toAccount"></select>
+					</div>
+
+					<div class="form-row">
+						<label for="amount">Amount (CAD)</label>
+						<input type="number" id="amount" min="0.01" step="0.01" placeholder="0.00">
+					</div>
+
+					<div class="buttons">
+						<button type="submit" id="submitBtn">Continue</button>
+						<a class="button secondary" href="profile.html">Cancel</a>
+					</div>
+				</form>
+			</article>
+		</section>
+
+		<aside>
+			<section>
+				<h2>Actions</h2>
+				<a href="profile.html">Back to Profile</a>
+				<a class="logout">Sign Out</a>
+			</section>
+		</aside>
+
+		<footer>
+			<p>&copy; 2026 Maple Bank - Term Project</p>
+		</footer>
+	</div>
 </body>
 </html>
