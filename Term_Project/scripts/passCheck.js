@@ -1,6 +1,3 @@
-// The IDs of the profile files in data/. Add any new users here.
-var KNOWN_USER_IDS = [4444, 5555];
-
 $(document).ready(function () {
     $("#loginBtn").click(function () {
         var username = $.trim($("#username").val());
@@ -11,34 +8,41 @@ $(document).ready(function () {
             return;
         }
 
-        // Load every profile file, then find the one that matches
-        var requests = KNOWN_USER_IDS.map(loadProfile);
-
-        Promise.all(requests).then(function (profiles) {
-            var match = null;
-            for (var i = 0; i < profiles.length; i++) {
-                if (profiles[i] && profiles[i].username === username &&
-                    profiles[i].password === password) {
-                    match = profiles[i];
-                    break;
+        // 1. Read the list of user IDs from data/users.json
+        // 2. Load each profile file with AJAX
+        // 3. Find the profile that matches the username and password
+        Promise.resolve($.getJSON("data/users.json"))
+            .then(function (userIds) {
+                return Promise.all(userIds.map(loadProfile));
+            })
+            .then(function (profiles) {
+                var match = null;
+                for (var i = 0; i < profiles.length; i++) {
+                    if (profiles[i] &&
+                        profiles[i].username === username &&
+                        profiles[i].password === password) {
+                        match = profiles[i];
+                        break;
+                    }
                 }
-            }
 
-            if (match) {
-                setSession(String(match.user_id), makeToken());
-                window.location.href = "profile.html";
-            } else {
-                loginFailed();
-            }
-        });
+                if (match) {
+                    setSession(String(match.user_id), makeToken());
+                    window.location.href = "profile.html";
+                } else {
+                    loginFailed();
+                }
+            })
+            .catch(loginFailed);
     });
 });
 
 // AJAX request for one profile file. Returns null if the file can't be read.
 function loadProfile(userId) {
-    return $.getJSON("data/profile_" + userId + ".json").then(null, function () {
-        return null;
-    });
+    return Promise.resolve($.getJSON("data/profile_" + userId + ".json"))
+        .catch(function () {
+            return null;
+        });
 }
 
 function loginFailed() {
