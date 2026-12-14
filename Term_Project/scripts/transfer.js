@@ -135,7 +135,7 @@ function submitTransfer(){
 	};
 	sessionStorage.setItem("transfer", JSON.stringify(transfer));
 
-	window.location.href = "transactionDetails.html";
+    window.location.href = "transferConfirmation.html";
 	return false;
 }
 

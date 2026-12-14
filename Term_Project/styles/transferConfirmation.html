@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>Transfer Confirmation - Maple Bank</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+    <script src="scripts/authentication.js"></script>
+    <script src="scripts/transferConfirmation.js"></script>
+    <link rel="stylesheet" type="text/css" href="styles/style.css">
+</head>
+<body style="display:none;">
+<div class="wrapper">
+    <header>
+        <h1>Maple Bank</h1>
+        <p class="user">Signed in as <span id="username"></span></p>
+    </header>
+
+    <nav>
+        <ul>
+            <li><a href="profile.html">My Accounts</a></li>
+            <li><a href="transfer.html">Transfer</a></li>
+            <li><a class="logout">Sign Out</a></li>
+        </ul>
+    </nav>
+
+    <section class="main">
+        <div class="confirm-banner">
+            <h2>Transfer Successful!</h2>
+            <p>Your funds have been transferred successfully.</p>
+        </div>
+
+        <article>
+            <table class="details">
+                <caption>From account</caption>
+                <tr><th>Account number</th><td id="fromId"></td></tr>
+                <tr><th>Account type</th><td id="fromType" class="capitalize"></td></tr>
+                <tr><th>New balance</th><td id="fromBalance"></td></tr>
+            </table>
+
+            <table class="details">
+                <caption>To account</caption>
+                <tr><th>Account number</th><td id="toId"></td></tr>
+                <tr><th>Account type</th><td id="toType" class="capitalize"></td></tr>
+                <tr><th>New balance</th><td id="toBalance"></td></tr>
+            </table>
+
+            <table class="details">
+                <caption>Transfer details</caption>
+                <tr><th>Amount</th><td id="amount"></td></tr>
+                <tr><th>Date</th><td id="date"></td></tr>
+                <tr><th>Confirmation code</th><td id="code" class="confirm-code"></td></tr>
+            </table>
+
+            <div class="buttons">
+                <a class="button" href="profile.html">Done</a>
+                <a class="button secondary" href="transfer.html">Make another transfer</a>
+            </div>
+        </article>
+    </section>
+
+    <aside>
+        <section>
+            <h2>Actions</h2>
+            <a href="profile.html">Back to Profile</a>
+            <a class="logout">Sign Out</a>
+        </section>
+    </aside>
+
+    <footer>
+        <p>&copy; 2026 Maple Bank - Term Project</p>
+    </footer>
+</div>
+</body>
+</html>
