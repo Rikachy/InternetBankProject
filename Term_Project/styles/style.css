@@ -1,18 +1,25 @@
 /* ==========================================================================
    Maple Bank - Term Project  (single stylesheet for every page)
-   Style taken from the lecture examples: 940px bordered .wrapper,
-   Georgia, grey text, pink #de6581 accent, grey #aeaca8 nav / footer.
-
-   Page structure:  .wrapper > header, nav, section + aside, footer
-
-   LOGIN ............ <body class="login"> ... .login-box, .field, .message
-   PROFILE .......... section.accounts, table#accounts, table#recent
-   ACCOUNT DETAILS .. .account-summary, .filter, .back-link
-   TRANSFER ......... form.transfer, .form-row, .buttons
-   CONFIRMATION ..... .confirm-banner, .details
-   SHARED ........... .button, .amount, .deposit, .withdrawal, .capitalize,
-                      .message (.error / .success)
+   Same class names as before, so no HTML changes are needed.
+   To change the colour of the whole site, edit --brand below.
    ========================================================================== */
+
+:root {
+	--brand: #1d3f63;
+	--brand-dark: #142e49;
+	--ink: #1f2933;
+	--text: #4a5560;
+	--muted: #7b8794;
+	--line: #dde1e6;
+	--bg: #f2f3f5;
+	--soft: #f7f8fa;
+	--green: #1c7a4b;
+	--red: #b3363f;
+}
+
+* {
+	box-sizing: border-box;
+}
 
 header, section, footer, aside, nav, article, figure, figcaption, hgroup {
 	display: block;
@@ -20,94 +27,120 @@ header, section, footer, aside, nav, article, figure, figcaption, hgroup {
 
 /* ---------- base ---------- */
 body {
-	color: #666666;
-	background-color: #f9f8f6;
-	font-family: Georgia, Times, serif;
-	line-height: 1.4em;
 	margin: 0px;
+	color: var(--text);
+	background-color: var(--bg);
+	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+	font-size: 15px;
+	line-height: 1.5em;
 }
 
 .wrapper {
-	width: 940px;
-	margin: 20px auto 20px auto;
-	border: 2px solid #000000;
+	width: 1040px;
+	max-width: 96%;
+	margin: 24px auto;
 	background-color: #ffffff;
-	overflow: auto;
+	border: 1px solid var(--line);
+	border-radius: 4px;
+	overflow: hidden;
 }
 
 a {
-	color: #de6581;
+	color: var(--brand);
 	text-decoration: none;
 	cursor: pointer;
 }
 
 a:hover {
-	color: #985d6a;
+	text-decoration: underline;
 }
 
 h1, h2, h3 {
-	font-weight: normal;
+	margin: 0px;
+	font-weight: 600;
+	color: var(--ink);
 }
 
 h2 {
-	margin: 10px 0px 5px 0px;
-	padding: 0px;
+	margin: 4px 0px 4px 0px;
+	font-size: 1.45rem;
 }
 
 h3 {
 	margin: 0px 0px 10px 0px;
-	color: #de6581;
+	font-size: 1.05rem;
+}
+
+hgroup h3 {
+	font-weight: 400;
+	color: var(--muted);
 }
 
 /* ---------- header / nav / footer ---------- */
 header {
-	height: 90px;
-	padding: 0px 30px;
-	background-color: #de6581;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 18px 32px;
 	color: #ffffff;
+	background-color: var(--brand);
 }
 
 header h1 {
-	margin: 0px;
-	padding-top: 10px;
-	font-size: 32px;
-	line-height: 1.2em;
+	font-size: 1.5rem;
+	letter-spacing: .3px;
+	color: #ffffff;
 }
 
 header .user {
 	margin: 0px;
-	clear: both;
+	font-size: .88rem;
+	color: #d4dde8;
 }
 
-nav, footer {
+nav {
 	clear: both;
-	color: #ffffff;
-	background-color: #aeaca8;
-	height: 30px;
+	background-color: #ffffff;
+	border-bottom: 1px solid var(--line);
 }
 
 nav ul {
 	margin: 0px;
-	padding: 5px 0px 5px 30px;
+	padding: 0px 20px;
+	list-style: none;
+	display: flex;
 }
 
 nav li {
-	display: inline;
-	margin-right: 40px;
+	display: block;
 }
 
 nav li a {
-	color: #ffffff;
+	display: block;
+	padding: 12px 14px 10px 14px;
+	color: var(--text);
+	border-bottom: 3px solid transparent;
 }
 
-nav li a:hover, nav li a.current {
-	color: #000000;
+nav li a:hover {
+	color: var(--ink);
+	text-decoration: none;
+	border-bottom-color: #c4ccd6;
+}
+
+nav li a.current {
+	color: var(--brand);
+	font-weight: 600;
+	border-bottom-color: var(--brand);
 }
 
 footer {
-	font-size: 80%;
-	padding: 7px 0px 0px 20px;
-	box-sizing: border-box;
+	clear: both;
+	padding: 14px 32px;
+	font-size: .8rem;
+	color: var(--muted);
+	background-color: var(--soft);
+	border-top: 1px solid var(--line);
 }
 
 footer p {
@@ -117,145 +150,176 @@ footer p {
 /* ---------- layout: main column + sidebar ---------- */
 section.accounts, section.main {
 	float: left;
-	width: 659px;
-	border-right: 1px solid #eeeeee;
+	width: 760px;
+	padding-bottom: 28px;
+	border-right: 1px solid var(--line);
 }
 
 section.accounts hgroup, section.accounts article,
 section.main hgroup, section.main article {
-	padding: 0px 20px;
+	padding: 0px 32px;
 }
 
 article {
 	clear: both;
 	overflow: auto;
 	width: 100%;
-	box-sizing: border-box;
 }
 
 hgroup {
-	margin-top: 20px;
+	margin-top: 26px;
+	margin-bottom: 18px;
 }
 
 aside {
-	width: 230px;
 	float: left;
-	padding: 0px 0px 0px 20px;
+	width: 278px;
+	padding: 4px 26px 24px 26px;
+	background-color: var(--soft);
+	min-height: 100%;
 }
 
 aside h2 {
-	padding: 30px 0px 10px 0px;
-	color: #de6581;
+	margin: 22px 0px 8px 0px;
+	padding-bottom: 6px;
+	font-size: .8rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .8px;
+	color: var(--muted);
+	border-bottom: 1px solid var(--line);
 }
 
 aside section a {
 	display: block;
-	padding: 10px;
-	border-bottom: 1px solid #eeeeee;
+	padding: 7px 0px;
+	color: var(--brand);
 }
 
-aside section a:hover {
-	color: #985d6a;
-	background-color: #efefef;
+aside p {
+	margin: 4px 0px;
 }
 
 /* ---------- tables ---------- */
 table {
 	width: 100%;
 	border-collapse: collapse;
-	margin-bottom: 20px;
+	margin-bottom: 26px;
+	border: 1px solid var(--line);
 }
 
 th {
-	background-color: #efefef;
+	background-color: var(--soft);
+	color: var(--muted);
 	text-align: left;
-	padding: 6px 8px;
+	font-size: .78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .5px;
+	padding: 9px 12px;
+	border-bottom: 1px solid var(--line);
 }
 
 td {
-	padding: 6px 8px;
-	border-bottom: 1px solid #eeeeee;
+	padding: 9px 12px;
+	border-bottom: 1px solid var(--line);
+}
+
+tr:last-child td {
+	border-bottom: none;
+}
+
+tr:hover td {
+	background-color: var(--soft);
+}
+
+td a {
+	font-weight: 600;
 }
 
 td.amount, th.amount {
+	white-space: nowrap;
 	text-align: right;
+	font-variant-numeric: tabular-nums;
 }
 
 td.date {
 	white-space: nowrap;
-}
-
-tr:hover td {
-	background-color: #fafafa;
+	color: var(--muted);
 }
 
 .capitalize {
 	text-transform: capitalize;
 }
 
-/* deposit / withdrawal colouring (use on td.amount or on a span in the Type column) */
 .deposit {
-	color: #2e8b57;
+	color: var(--green);
 }
 
 .withdrawal {
-	color: #c0392b;
+	color: var(--red);
 }
 
-/* ---------- forms and buttons (login + transfer + filter) ---------- */
+/* ---------- forms and buttons ---------- */
 label {
-	color: #666666;
+	color: var(--ink);
+	font-size: .92rem;
 }
 
 input[type=text], input[type=password], input[type=number], input[type=date], select {
-	font-family: Georgia, Times, serif;
-	font-size: 100%;
-	color: #666666;
-	padding: 6px 8px;
-	border: 1px solid #aeaca8;
+	font-family: inherit;
+	font-size: 1rem;
+	color: var(--ink);
+	padding: 8px 10px;
+	border: 1px solid #b8c0ca;
+	border-radius: 3px;
 	background-color: #ffffff;
-	box-sizing: border-box;
 }
 
 input:focus, select:focus {
-	outline: none;
-	border-color: #de6581;
+	outline: 2px solid var(--brand);
+	outline-offset: -1px;
+	border-color: var(--brand);
 }
 
 button, .button {
 	display: inline-block;
-	font-family: Georgia, Times, serif;
-	font-size: 100%;
+	font-family: inherit;
+	font-size: .95rem;
+	font-weight: 600;
 	color: #ffffff;
-	background-color: #de6581;
-	border: 1px solid #de6581;
-	padding: 7px 20px;
+	background-color: var(--brand);
+	border: 1px solid var(--brand);
+	border-radius: 3px;
+	padding: 9px 22px;
 	cursor: pointer;
 }
 
 button:hover, .button:hover {
-	background-color: #985d6a;
-	border-color: #985d6a;
 	color: #ffffff;
+	background-color: var(--brand-dark);
+	border-color: var(--brand-dark);
+	text-decoration: none;
 }
 
 button.secondary, .button.secondary {
-	color: #de6581;
+	color: var(--brand);
 	background-color: #ffffff;
+	border: 1px solid #b8c0ca;
 }
 
 button.secondary:hover, .button.secondary:hover {
-	color: #ffffff;
-	background-color: #985d6a;
+	color: var(--brand-dark);
+	background-color: var(--soft);
+	border-color: var(--brand);
 }
 
-/* message box: <div id="message" class="message error"> or "message success" */
 .message {
-	min-height: 25px;
-	padding: 6px 10px;
-	margin-bottom: 12px;
-	border: 1px solid #eeeeee;
-	background-color: #fafafa;
+	padding: 10px 14px;
+	margin-bottom: 16px;
+	border: 1px solid var(--line);
+	border-left-width: 4px;
+	background-color: var(--soft);
 }
 
 .message:empty {
@@ -263,39 +327,49 @@ button.secondary:hover, .button.secondary:hover {
 }
 
 .message.error {
-	color: #c0392b;
-	border-color: #c0392b;
-	background-color: #fdf0ee;
+	color: #7a1f27;
+	border-color: #e6b8bc;
+	border-left-color: var(--red);
+	background-color: #fcf3f3;
 }
 
 .message.success {
-	color: #2e8b57;
-	border-color: #2e8b57;
-	background-color: #eef8f2;
+	color: #165c39;
+	border-color: #b5d9c5;
+	border-left-color: var(--green);
+	background-color: #f2f9f5;
 }
 
-/* ---------- LOGIN page ----------
-   <div class="wrapper login-wrapper"> header, then <section class="login-box"> */
+/* ---------- LOGIN page ---------- */
+body.login {
+	min-height: 100vh;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	background-color: #e6e9ee;
+}
+
 .login-wrapper {
-	width: 480px;
+	width: 420px;
+	margin: 20px auto;
 }
 
 .login-box {
-	padding: 20px 30px 30px 30px;
+	padding: 26px 32px 32px 32px;
 }
 
 .login-box h2 {
-	color: #de6581;
-	margin-bottom: 15px;
+	margin: 0px 0px 18px 0px;
 }
 
 .field {
-	margin-bottom: 14px;
+	margin-bottom: 16px;
 }
 
 .field label {
 	display: block;
 	margin-bottom: 4px;
+	font-weight: 600;
 }
 
 .field input {
@@ -305,20 +379,23 @@ button.secondary:hover, .button.secondary:hover {
 .login-box button {
 	width: 100%;
 	margin-top: 6px;
+	padding: 11px;
 }
 
 /* ---------- ACCOUNT DETAILS page ---------- */
 .back-link {
-	display: block;
-	padding: 15px 20px 0px 20px;
+	display: inline-block;
+	margin: 20px 32px 0px 32px;
+	font-size: .9rem;
 }
 
 .account-summary {
 	overflow: auto;
-	margin: 15px 20px;
-	padding: 10px 15px;
-	border: 1px solid #eeeeee;
-	background-color: #fafafa;
+	margin: 14px 32px 22px 32px;
+	padding: 16px 20px;
+	border: 1px solid var(--line);
+	border-left: 4px solid var(--brand);
+	background-color: var(--soft);
 }
 
 .account-summary .info {
@@ -326,8 +403,8 @@ button.secondary:hover, .button.secondary:hover {
 }
 
 .account-summary .info h2 {
-	margin: 0px;
-	color: #de6581;
+	margin: 0px 0px 2px 0px;
+	font-size: 1.3rem;
 }
 
 .account-summary .balance {
@@ -337,18 +414,20 @@ button.secondary:hover, .button.secondary:hover {
 
 .account-summary .balance span {
 	display: block;
-	font-size: 80%;
+	font-size: .76rem;
+	text-transform: uppercase;
+	letter-spacing: .6px;
+	color: var(--muted);
 }
 
 .account-summary .balance strong {
-	font-size: 150%;
-	font-weight: normal;
-	color: #666666;
+	font-size: 1.8rem;
+	font-weight: 600;
+	color: var(--ink);
 }
 
-/* date filter: <div class="filter"> From <input type=date> To <input type=date> <button> */
 .filter {
-	padding: 5px 0px 15px 0px;
+	padding: 2px 0px 14px 0px;
 }
 
 .filter label {
@@ -359,83 +438,133 @@ button.secondary:hover, .button.secondary:hover {
 	margin-left: 0px;
 }
 
+.filter input {
+	padding: 6px 8px;
+}
+
 .filter button {
 	margin-left: 10px;
-	padding: 6px 14px;
+	padding: 7px 16px;
+}
+
+#showing {
+	margin: 0px 0px 10px 0px;
+	font-size: .88rem;
+	color: var(--muted);
 }
 
 /* ---------- TRANSFER page ---------- */
 form.transfer {
-	padding: 0px 20px 20px 20px;
+	padding: 4px 0px 20px 0px;
 }
 
 .form-row {
 	overflow: auto;
-	margin-bottom: 14px;
+	margin-bottom: 16px;
 }
 
 .form-row label {
 	float: left;
-	width: 130px;
-	padding-top: 7px;
+	width: 140px;
+	padding-top: 9px;
+	font-weight: 600;
 }
 
 .form-row select, .form-row input[type=text], .form-row input[type=number] {
-	width: 380px;
+	width: 440px;
+	max-width: 100%;
 }
 
 .form-row .hint {
-	margin-left: 130px;
-	font-size: 80%;
+	margin-left: 140px;
+	font-size: .8rem;
 }
 
 .buttons {
 	clear: both;
-	padding-top: 10px;
+	padding-top: 8px;
 }
 
 .buttons button, .buttons .button {
-	margin-right: 10px;
+	margin-right: 8px;
 }
 
 /* ---------- CONFIRMATION page ---------- */
 .confirm-banner {
-	text-align: center;
-	padding: 20px 0px 10px 0px;
+	margin: 26px 32px 22px 32px;
+	padding: 14px 18px;
+	border: 1px solid #b5d9c5;
+	border-left: 4px solid var(--green);
+	background-color: #f2f9f5;
 }
 
 .confirm-banner h2 {
-	color: #2e8b57;
-	font-size: 150%;
+	margin: 0px;
+	font-size: 1.2rem;
+	color: var(--green);
 }
 
-.details {
-	width: 100%;
-	margin-bottom: 20px;
-	border: 1px solid #eeeeee;
+.confirm-banner p {
+	margin: 2px 0px 0px 0px;
+	color: var(--text);
 }
 
 .details caption {
 	text-align: left;
-	color: #ffffff;
-	background-color: #aeaca8;
-	padding: 6px 10px;
+	padding: 9px 12px;
+	font-size: .78rem;
+	font-weight: 600;
+	text-transform: uppercase;
+	letter-spacing: .6px;
+	color: var(--ink);
+	background-color: #e9edf2;
+	border-bottom: 1px solid var(--line);
+}
+
+.details tr:last-child th {
+	border-bottom: none;
 }
 
 .details th {
-	width: 40%;
+	width: 38%;
 	background-color: #ffffff;
-	color: #de6581;
-	font-weight: normal;
+	color: var(--muted);
+	text-transform: none;
+	letter-spacing: 0px;
+	font-size: .92rem;
+	font-weight: 400;
 }
 
-.details td, .details th {
-	padding: 6px 10px;
-	border-bottom: 1px solid #eeeeee;
+.details td {
+	color: var(--ink);
 }
 
 .confirm-code {
-	font-size: 130%;
-	letter-spacing: 2px;
-	color: #de6581;
+	font-size: 1.15rem;
+	font-weight: 600;
+	letter-spacing: 1.5px;
+}
+
+/* ---------- small screens ---------- */
+@media (max-width: 880px) {
+	section.accounts, section.main, aside {
+		float: none;
+		width: 100%;
+		border-right: none;
+	}
+	nav ul {
+		flex-wrap: wrap;
+		padding: 0px 10px;
+	}
+	.account-summary .info, .account-summary .balance {
+		float: none;
+		text-align: left;
+	}
+	.form-row label {
+		float: none;
+		display: block;
+		width: auto;
+		padding-top: 0px;
+		margin-bottom: 4px;
+	}
 }
