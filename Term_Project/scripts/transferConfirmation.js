@@ -1,5 +1,8 @@
+// confirmation page: shows the details of the transfer saved on the transfer page
 $(document).ready(function(){
+	// only show the page if the login is valid
 	checkLogin(function(profile){
+		// the transfer details were saved in sessionStorage on the transfer page
 		var transfer = null;
 		try{
 			transfer = JSON.parse(sessionStorage.getItem("transfer"));
@@ -17,6 +20,7 @@ $(document).ready(function(){
 		$("body").show();
 		$("#username").html(profile.username);
 
+		// fill in the From and To details
 		$("#fromId").text(transfer.from_id);
 		$("#fromType").text(transfer.from_type);
 		$("#fromBalance").text(money(transfer.from_new_balance));
@@ -33,6 +37,7 @@ $(document).ready(function(){
 	});
 });
 
+// checks that the account id belongs to the logged in user
 function ownsAccount(profile, id){
 	for(var i=0; i<profile.bank_accounts.length; i++){
 		if(String(profile.bank_accounts[i].bank_account_id) == String(id))
@@ -41,6 +46,7 @@ function ownsAccount(profile, id){
 	return false;
 }
 
+// puts a $ and two decimals
 function money(n){
 	return "$" + n.toFixed(2);
 }
