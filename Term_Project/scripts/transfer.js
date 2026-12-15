@@ -140,11 +140,9 @@ function submitTransfer(){
 }
 
 function makeConfirmationCode(){
-	var code = "FT" + Date.now().toString().slice(-6) + Math.floor(Math.random() * 90 + 10);
-	return code;
+	return "FT" + Date.now().toString().slice(-6) + Math.floor(Math.random() * 90 + 10);
 }
 
 function money(n){
-	var sign = n < 0 ? "-" : "";
-	return sign + "$" + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	return "$" + n.toFixed(2);
 }

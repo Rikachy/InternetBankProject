@@ -42,6 +42,5 @@ function ownsAccount(profile, id){
 }
 
 function money(n){
-	var sign = n < 0 ? "-" : "";
-	return sign + "$" + Math.abs(n).toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	return "$" + n.toFixed(2);
 }
