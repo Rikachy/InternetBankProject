@@ -1,12 +1,3 @@
-/* ==========================================================================
-   Maple Bank - Term Project
-   Single stylesheet for every page.
-   To recolour the whole site, change --brand and --brand-dark below.
-   ========================================================================== */
-
-
-/* ---------- Variables ---------- */
-
 :root {
 	--brand:       #c8102e;
 	--brand-dark:  #9e0c23;
@@ -19,9 +10,6 @@
 	--green:       #1c7a4b;
 	--red:         #b3363f;
 }
-
-
-/* ---------- Base ---------- */
 
 * {
 	box-sizing: border-box;
@@ -83,9 +71,6 @@ hgroup h3 {
 	font-weight: 400;
 	color: var(--muted);
 }
-
-
-/* ---------- Header, navigation, footer ---------- */
 
 header {
 	display: flex;
@@ -159,8 +144,6 @@ footer p {
 }
 
 
-/* ---------- Layout: main column and sidebar ---------- */
-
 section.accounts,
 section.main {
 	float: left;
@@ -210,9 +193,6 @@ aside section a {
 aside p {
 	margin: 4px 0;
 }
-
-
-/* ---------- Tables ---------- */
 
 table {
 	width: 100%;
@@ -273,9 +253,6 @@ td.date {
 .withdrawal {
 	color: var(--red);
 }
-
-
-/* ---------- Forms and buttons ---------- */
 
 label {
 	color: var(--ink);
@@ -339,9 +316,6 @@ button.secondary:hover,
 	border-color: var(--brand);
 }
 
-
-/* ---------- Messages ---------- */
-
 .message {
 	margin-bottom: 16px;
 	padding: 10px 14px;
@@ -370,8 +344,6 @@ button.secondary:hover,
 }
 
 
-/* ---------- Login page ---------- */
-
 body.login {
 	min-height: 100vh;
 	background-color: #ffffff;
@@ -382,8 +354,6 @@ body.login {
 	flex-direction: column;
 	min-height: 100vh;
 }
-
-/* Top bar */
 
 .topbar {
 	display: flex;
@@ -433,9 +403,6 @@ body.login {
 	color: var(--brand);
 	text-decoration: none;
 }
-
-/* Hero */
-
 .hero {
 	flex: 1;
 	position: relative;
@@ -480,8 +447,6 @@ body.login {
 	font-size: 1.25rem;
 	color: var(--ink);
 }
-
-/* Login card */
 
 .hero .login-box {
 	width: 380px;
@@ -557,8 +522,6 @@ body.login {
 	text-decoration: underline;
 }
 
-/* Footer with hover tooltips */
-
 .footer {
 	display: flex;
 	justify-content: center;
@@ -602,9 +565,6 @@ body.login {
 .tip:hover::after {
 	opacity: 1;
 }
-
-
-/* ---------- Account details page ---------- */
 
 .back-link {
 	display: inline-block;
@@ -676,9 +636,6 @@ body.login {
 	color: var(--muted);
 }
 
-
-/* ---------- Transfer page ---------- */
-
 form.transfer {
 	padding: 4px 0 20px;
 }
@@ -716,9 +673,6 @@ form.transfer {
 .buttons .button {
 	margin-right: 8px;
 }
-
-
-/* ---------- Confirmation page ---------- */
 
 .confirm-banner {
 	margin: 26px 32px 22px;
@@ -775,9 +729,6 @@ form.transfer {
 	font-weight: 600;
 	letter-spacing: 1.5px;
 }
-
-
-/* ---------- Small screens ---------- */
 
 @media (max-width: 860px) {
 	.hero {
