@@ -1,18 +1,18 @@
 /* ==========================================================================
    Maple Bank - Term Project  (single stylesheet for every page)
-   Same class names as before, so no HTML changes are needed.
-   To change the colour of the whole site, edit --brand below.
+   Restyled to match the Maple Bank login page: maple red + white.
+   To recolour the whole site, change --brand and --brand-dark below.
    ========================================================================== */
 
 :root {
-	--brand: #1d3f63;
-	--brand-dark: #142e49;
-	--ink: #1f2933;
-	--text: #4a5560;
-	--muted: #7b8794;
-	--line: #dde1e6;
-	--bg: #f2f3f5;
-	--soft: #f7f8fa;
+	--brand: #c8102e;
+	--brand-dark: #9e0c23;
+	--ink: #2b2b2b;
+	--text: #4a4a4a;
+	--muted: #6b6b6b;
+	--line: #d9d9d9;
+	--bg: #f4f4f4;
+	--soft: #faf7f7;
 	--green: #1c7a4b;
 	--red: #b3363f;
 }
@@ -21,7 +21,7 @@
 	box-sizing: border-box;
 }
 
-header, section, footer, aside, nav, article, figure, figcaption, hgroup {
+header, section, footer, aside, nav, article, figure, figcaption, hgroup, main {
 	display: block;
 }
 
@@ -30,7 +30,7 @@ body {
 	margin: 0px;
 	color: var(--text);
 	background-color: var(--bg);
-	font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+	font-family: "Segoe UI", Arial, Helvetica, sans-serif;
 	font-size: 15px;
 	line-height: 1.5em;
 }
@@ -43,6 +43,7 @@ body {
 	border: 1px solid var(--line);
 	border-radius: 4px;
 	overflow: hidden;
+	box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08);
 }
 
 a {
@@ -81,21 +82,23 @@ header {
 	display: flex;
 	justify-content: space-between;
 	align-items: center;
-	padding: 18px 32px;
-	color: #ffffff;
-	background-color: var(--brand);
+	padding: 14px 32px;
+	color: var(--brand);
+	background-color: #ffffff;
+	border-bottom: 1px solid #eeeeee;
 }
 
 header h1 {
-	font-size: 1.5rem;
-	letter-spacing: .3px;
-	color: #ffffff;
+	font-size: 1.4rem;
+	font-weight: 700;
+	letter-spacing: .2px;
+	color: var(--brand);
 }
 
 header .user {
 	margin: 0px;
 	font-size: .88rem;
-	color: #d4dde8;
+	color: var(--muted);
 }
 
 nav {
@@ -123,9 +126,9 @@ nav li a {
 }
 
 nav li a:hover {
-	color: var(--ink);
+	color: var(--brand);
 	text-decoration: none;
-	border-bottom-color: #c4ccd6;
+	border-bottom-color: #e8b4bc;
 }
 
 nav li a.current {
@@ -136,11 +139,11 @@ nav li a.current {
 
 footer {
 	clear: both;
-	padding: 14px 32px;
-	font-size: .8rem;
-	color: var(--muted);
-	background-color: var(--soft);
-	border-top: 1px solid var(--line);
+	padding: 16px 32px;
+	font-size: .85rem;
+	color: #ffffff;
+	background-color: var(--brand);
+	text-align: center;
 }
 
 footer p {
@@ -270,16 +273,16 @@ input[type=text], input[type=password], input[type=number], input[type=date], se
 	font-family: inherit;
 	font-size: 1rem;
 	color: var(--ink);
-	padding: 8px 10px;
-	border: 1px solid #b8c0ca;
-	border-radius: 3px;
+	padding: 10px 12px;
+	border: 1px solid #cfcfcf;
+	border-radius: 4px;
 	background-color: #ffffff;
 }
 
 input:focus, select:focus {
-	outline: 2px solid var(--brand);
-	outline-offset: -1px;
+	outline: none;
 	border-color: var(--brand);
+	box-shadow: 0 0 0 2px rgba(200, 16, 46, 0.15);
 }
 
 button, .button {
@@ -290,7 +293,7 @@ button, .button {
 	color: #ffffff;
 	background-color: var(--brand);
 	border: 1px solid var(--brand);
-	border-radius: 3px;
+	border-radius: 4px;
 	padding: 9px 22px;
 	cursor: pointer;
 }
@@ -305,7 +308,7 @@ button:hover, .button:hover {
 button.secondary, .button.secondary {
 	color: var(--brand);
 	background-color: #ffffff;
-	border: 1px solid #b8c0ca;
+	border: 1px solid #cfcfcf;
 }
 
 button.secondary:hover, .button.secondary:hover {
@@ -320,6 +323,7 @@ button.secondary:hover, .button.secondary:hover {
 	border: 1px solid var(--line);
 	border-left-width: 4px;
 	background-color: var(--soft);
+	font-size: .9rem;
 }
 
 .message:empty {
@@ -329,7 +333,7 @@ button.secondary:hover, .button.secondary:hover {
 .message.error {
 	color: #7a1f27;
 	border-color: #e6b8bc;
-	border-left-color: var(--red);
+	border-left-color: var(--brand);
 	background-color: #fcf3f3;
 }
 
@@ -340,26 +344,125 @@ button.secondary:hover, .button.secondary:hover {
 	background-color: #f2f9f5;
 }
 
-/* ---------- LOGIN page ---------- */
+/* ---------- LOGIN page (hero layout) ---------- */
 body.login {
 	min-height: 100vh;
+	background-color: #ffffff;
+}
+
+.page {
+	display: flex;
+	flex-direction: column;
+	min-height: 100vh;
+}
+
+/* Top bar */
+.topbar {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	padding: 14px 40px;
+	background-color: #ffffff;
+	border-bottom: 1px solid #eeeeee;
+}
+
+.brand {
 	display: flex;
 	align-items: center;
-	justify-content: center;
-	background-color: #e6e9ee;
+	gap: 10px;
 }
 
-.login-wrapper {
-	width: 420px;
-	margin: 20px auto;
+.brand img {
+	height: 44px;
+	width: auto;
 }
 
-.login-box {
-	padding: 26px 32px 32px 32px;
+.brand span {
+	font-size: 1.4rem;
+	font-weight: 700;
+	color: var(--brand);
+}
+
+.topbar nav {
+	background: none;
+	border: none;
+}
+
+.topbar nav a {
+	margin-left: 26px;
+	color: var(--ink);
+	font-size: .95rem;
+	padding-bottom: 4px;
+	border-bottom: 2px solid transparent;
+}
+
+.topbar nav a.active {
+	color: var(--brand);
+	border-bottom-color: var(--brand);
+}
+
+.topbar nav a:hover {
+	color: var(--brand);
+	text-decoration: none;
+}
+
+/* Hero */
+.hero {
+	flex: 1;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 40px;
+	padding: 60px 8%;
+	background-size: cover;
+	background-position: center;
+	background-repeat: no-repeat;
+}
+
+.hero::before {
+	content: "";
+	position: absolute;
+	inset: 0;
+	background: linear-gradient(90deg, rgba(255,255,255,0.92) 0%, rgba(255,255,255,0.55) 45%, rgba(255,255,255,0.1) 100%);
+}
+
+.hero-text,
+.hero .login-box {
+	position: relative;
+	z-index: 1;
+}
+
+.hero-text {
+	max-width: 480px;
+}
+
+.hero-text h1 {
+	font-size: 3rem;
+	line-height: 1.1;
+	color: var(--brand-dark);
+	margin-bottom: 16px;
+}
+
+.hero-text p {
+	font-size: 1.25rem;
+	color: var(--ink);
+}
+
+/* Login card */
+.hero .login-box {
+	width: 380px;
+	background-color: #ffffff;
+	padding: 32px 32px 28px 32px;
+	border: none;
+	border-top: 4px solid var(--brand);
+	border-radius: 0px;
+	box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
 }
 
 .login-box h2 {
 	margin: 0px 0px 18px 0px;
+	font-size: 1.5rem;
 }
 
 .field {
@@ -368,18 +471,107 @@ body.login {
 
 .field label {
 	display: block;
-	margin-bottom: 4px;
+	margin-bottom: 6px;
 	font-weight: 600;
+	font-size: .9rem;
 }
 
 .field input {
 	width: 100%;
 }
 
+.password-wrap {
+	position: relative;
+}
+
+.password-wrap input {
+	padding-right: 70px;
+}
+
+.toggle-btn {
+	position: absolute;
+	right: 6px;
+	top: 50%;
+	transform: translateY(-50%);
+	padding: 6px 8px;
+	background: none;
+	border: none;
+	color: var(--brand);
+	font-size: .85rem;
+	font-weight: 600;
+}
+
+.toggle-btn:hover {
+	background: none;
+	color: var(--brand-dark);
+	text-decoration: underline;
+}
+
+.row {
+	display: flex;
+	justify-content: flex-end;
+	margin-bottom: 18px;
+}
+
+.forgot {
+	font-size: .9rem;
+	text-decoration: underline;
+}
+
 .login-box button {
 	width: 100%;
 	margin-top: 6px;
-	padding: 11px;
+	padding: 13px;
+	font-size: 1rem;
+}
+
+/* Footer with hover tooltips */
+.footer {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 14px;
+	padding: 18px 20px;
+	background-color: var(--brand);
+	color: #ffffff;
+	font-size: .9rem;
+	text-align: left;
+}
+
+.footer .sep {
+	opacity: 0.6;
+}
+
+.tip {
+	position: relative;
+	cursor: pointer;
+	padding: 4px 0px;
+}
+
+.tip::after {
+	content: attr(data-tip);
+	position: absolute;
+	bottom: calc(100% + 10px);
+	left: 50%;
+	transform: translateX(-50%);
+	background-color: #ffffff;
+	color: var(--ink);
+	padding: 8px 12px;
+	border-radius: 4px;
+	font-size: .8rem;
+	white-space: nowrap;
+	box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+	opacity: 0;
+	pointer-events: none;
+	transition: opacity .2s;
+}
+
+.tip:hover::after {
+	opacity: 1;
+}
+
+.tip:hover {
+	text-decoration: none;
 }
 
 /* ---------- ACCOUNT DETAILS page ---------- */
@@ -466,7 +658,7 @@ form.transfer {
 .form-row label {
 	float: left;
 	width: 140px;
-	padding-top: 9px;
+	padding-top: 10px;
 	font-weight: 600;
 }
 
@@ -517,7 +709,7 @@ form.transfer {
 	text-transform: uppercase;
 	letter-spacing: .6px;
 	color: var(--ink);
-	background-color: #e9edf2;
+	background-color: #f0f0f0;
 	border-bottom: 1px solid var(--line);
 }
 
@@ -546,7 +738,23 @@ form.transfer {
 }
 
 /* ---------- small screens ---------- */
-@media (max-width: 880px) {
+@media (max-width: 860px) {
+	.hero {
+		flex-direction: column;
+		align-items: stretch;
+		padding: 40px 6%;
+	}
+	.hero .login-box {
+		width: 100%;
+		max-width: 420px;
+		margin: 0px auto;
+	}
+	.hero-text h1 {
+		font-size: 2.2rem;
+	}
+	.topbar nav {
+		display: none;
+	}
 	section.accounts, section.main, aside {
 		float: none;
 		width: 100%;
@@ -566,5 +774,8 @@ form.transfer {
 		width: auto;
 		padding-top: 0px;
 		margin-bottom: 4px;
+	}
+	.form-row .hint {
+		margin-left: 0px;
 	}
 }

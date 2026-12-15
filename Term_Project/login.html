@@ -2,6 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Maple Bank - Login</title>
     <link rel="stylesheet" href="styles/style.css">
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
@@ -9,37 +10,67 @@
     <script src="scripts/passCheck.js"></script>
 </head>
 <body class="login">
-<div class="wrapper login-wrapper">
-    <header>
-        <h1>Maple Bank</h1>
+<div class="page">
+
+    <header class="topbar">
+        <div class="brand">
+            <img src="images/mapleLogo.png" alt="Maple Bank logo">
+            <span>Maple Bank</span>
+        </div>
+        <nav>
+            <a class="active" href="#">Personal</a>
+            <a href="#">Business</a>
+            <a href="#">Wealth</a>
+            <a href="#">About Maple</a>
+        </nav>
     </header>
 
-    <section class="login-box">
-        <h2>Sign in</h2>
-
-        <div id="message" class="message error"></div>
-
-        <div class="field">
-            <label for="userId">User ID</label>
-            <input type="text" id="userId">
+    <main class="hero" style="background-image: url('images/redLeaves.webp');">
+        <div class="hero-text">
+            <h1>Welcome to Maple Bank</h1>
+            <p>A good bank to do bank stuff.</p>
         </div>
 
-        <div class="field">
-            <label for="username">Username</label>
-            <input type="text" id="username">
-        </div>
+        <section class="login-box">
+            <h2>Sign in to your account</h2>
 
-        <div class="field">
-            <label for="password">Password</label>
-            <input type="password" id="password">
-        </div>
+            <div id="message" class="message error"></div>
 
-        <button type="button" id="loginBtn">Login</button>
-    </section>
+            <div class="field">
+                <label for="userId">User ID</label>
+                <input type="text" id="userId" placeholder="Enter your user ID">
+            </div>
 
-    <footer>
-        <p>Maple Bank &copy; 2026</p>
+            <div class="field">
+                <label for="username">Username</label>
+                <input type="text" id="username" placeholder="Enter your username">
+            </div>
+
+            <div class="field">
+                <label for="password">Password</label>
+                <div class="password-wrap">
+                    <input type="password" id="password" placeholder="Enter your password">
+                </div>
+            </div>
+
+            <div class="row">
+                <a class="forgot" href="https://www.youtube.com/watch?v=Aq5WXmQQooo" target="_blank" rel="noopener">Forgot password?</a>
+            </div>
+
+            <button type="button" id="loginBtn" class="primary">Sign In</button>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <span class="tip" data-tip="Hacker = false || bugs = null">We are real secure</span>
+        <span class="sep">|</span>
+        <span class="tip" data-tip="We are accessible to everyone with money">Accessibility</span>
+        <span class="sep">|</span>
+        <span class="tip" data-tip="Services only available from 1am to 4am">Contact Us</span>
     </footer>
+
 </div>
+
+
 </body>
 </html>

@@ -29,3 +29,4 @@ function loginFailed() {
     $("#message").text("Invalid user ID, username, or password.");
     $("#password").val("");
 }
+
