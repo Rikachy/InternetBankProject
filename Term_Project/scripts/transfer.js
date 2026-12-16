@@ -1,8 +1,7 @@
-// transfer page: fills the From and To lists and checks the transfer before going to the confirmation
-var accounts = [];     // {id, type, balance} for every account of the logged in user
+var accounts = [];     //{id, type, balance} for every account of the logged in user
 
 $(document).ready(function(){
-	// only show the page if the login is valid
+	//only show the page if the login is valid
 	checkLogin(function(profile){
 		$("body").show();
 		$("#username").html(profile.username);
@@ -13,12 +12,12 @@ $(document).ready(function(){
 		logout();
 	});
 
-	// when the From account changes, the To list needs to change too
+	//when the From account changes the To list needs to change too
 	$("#fromAccount").change(fillToList);
 	$("#transferForm").submit(submitTransfer);
 });
 
-// loads every account, then fills the From list once they are all ready
+//loads every account then fills the From list once they are all ready
 function loadAccounts(bankAccounts){
 	var loaded = 0;
 
@@ -32,7 +31,7 @@ function loadAccounts(bankAccounts){
 	}
 }
 
-// works out the current balance of one account from its transactions
+//works out the current balance of one account from its transactions
 function loadAccount(bankAccount, index, done){
 	$.getJSON("data/transactions_" + bankAccount.bank_account_id + ".json", function(data){
 		var balance = data.opening_balance;
@@ -44,7 +43,7 @@ function loadAccount(bankAccount, index, done){
 				balance -= data.transactions[i].amount;
 		}
 
-		// round to cents so the maths doesn't drift
+		//round to cents so the maths doesn't mess up
 		accounts[index] = {
 			id: bankAccount.bank_account_id,
 			type: bankAccount.account_type,
@@ -56,12 +55,11 @@ function loadAccount(bankAccount, index, done){
 	});
 }
 
-// text shown in the dropdowns, e.g. "Chequing - 12345 (Balance: $5,000.00)"
+//text shown in the dropdowns "Chequing - 12345 (Balance: $5,000.00)"
 function optionText(a){
 	return a.type.charAt(0).toUpperCase() + a.type.slice(1) + " - " + a.id + " (Balance: " + money(a.balance) + ")";
 }
 
-// fills the From list with all accounts
 function fillFromList(){
 	var from = $("#fromAccount");
 	from.html("");
@@ -73,7 +71,7 @@ function fillFromList(){
 		from.append(opt);
 	}
 
-	// coming from the account details page: ?from=12345
+	//coming from the account details page: from=12345
 	var preselected = new URLSearchParams(window.location.search).get("from");
 	if(preselected != null && findAccount(preselected) != null){
 		from.val(preselected);
@@ -82,7 +80,7 @@ function fillFromList(){
 	fillToList();
 }
 
-// the To list never contains the account chosen in the From list
+//dropdown doesnt have the selected account
 function fillToList(){
 	var fromId = $("#fromAccount").val();
 	var to = $("#toAccount");
@@ -99,7 +97,7 @@ function fillToList(){
 	}
 }
 
-// finds an account in the list by its id
+
 function findAccount(id){
 	for(var i=0; i<accounts.length; i++){
 		if(String(accounts[i].id) == String(id))
@@ -108,7 +106,7 @@ function findAccount(id){
 	return null;
 }
 
-// checks the form, then saves the transfer and goes to the confirmation page
+//checks the form then saves the transfer and goes to the confirmation page
 function submitTransfer(){
 	var from = findAccount($("#fromAccount").val());
 	var to = findAccount($("#toAccount").val());
@@ -131,7 +129,7 @@ function submitTransfer(){
 		return false;
 	}
 
-	// everything the confirmation page needs, saved in sessionStorage
+	//everything the confirmation page needs saved in sessionStorage
 	var transfer = {
 		from_id: from.id,
 		from_type: from.type,
@@ -149,12 +147,12 @@ function submitTransfer(){
 	return false;
 }
 
-// a short code for the receipt
+//a short code for the receipt
 function makeConfirmationCode(){
 	return "FT" + Date.now().toString().slice(-6) + Math.floor(Math.random() * 90 + 10);
 }
 
-// puts a $ and two decimals on a number
+//puts a $ and two decimals on a number
 function money(n){
 	return "$" + n.toFixed(2);
 }

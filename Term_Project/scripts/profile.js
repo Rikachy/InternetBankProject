@@ -1,9 +1,8 @@
-// profile page: shows the user info, account list and recent activity
-var accounts = [];     // {id, type, balance}
-var recent = [];       // every transaction, with the running balance of its account
+var accounts = [];     //{id, type, balance}
+var recent = [];       //every transaction, with the running balance of its account
 
 $(document).ready(function(){
-	// only show the page if the login is valid
+	//only show the page if the login is valid
 	checkLogin(function(profile){
 		$("body").show();
 		$("#username").html(profile.username);
@@ -19,13 +18,13 @@ $(document).ready(function(){
 	});
 });
 
-// loads every account, then builds the tables once they are all done
+//loads every account then builds the tables once they are all done
 function loadAccounts(bankAccounts){
 	var loaded = 0;
 
 	for(var i=0; i<bankAccounts.length; i++){
 		loadAccount(bankAccounts[i], i, function(){
-			// count finished accounts, build the tables when the last one is in
+			//count finished accounts build the tables when the last one is in
 			loaded++;
 			if(loaded == bankAccounts.length){
 				generateAccountList();
@@ -35,7 +34,7 @@ function loadAccounts(bankAccounts){
 	}
 }
 
-// reads one transactions file and works out the balance
+//reads one transactions file and works out the balance
 function loadAccount(bankAccount, index, done){
 	var url = "data/transactions_" + bankAccount.bank_account_id + ".json";
 
@@ -43,12 +42,12 @@ function loadAccount(bankAccount, index, done){
 		var balance = data.opening_balance;
 		var transactions = data.transactions;
 
-		// oldest first so the running balance is correct
+		//oldest first so the running balance is correct
 		transactions.sort(function(a, b){
 			return a.transaction_date.localeCompare(b.transaction_date);
 		});
 
-		// add or take away each amount, and save the balance after it
+		//add or take away each amount, and save the balance after it
 		for(var i=0; i<transactions.length; i++){
 			if(transactions[i].transaction_type == "deposit")
 				balance += transactions[i].amount;
@@ -71,12 +70,11 @@ function loadAccount(bankAccount, index, done){
 	});
 }
 
-// puts a $ and commas on a number, with two decimals
 function money(n){
-	return "$" + n.toFixed(2).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+	return "$" + n.toFixed(2);
 }
 
-// builds the account table with a link to each account
+//builds the account table with a link to each account
 function generateAccountList(){
 	var table = $("#accounts");
 	table.html("");
@@ -91,7 +89,7 @@ function generateAccountList(){
 	for(var i=0; i<accounts.length; i++){
 		var tr = document.createElement("tr");
 
-		// the account id links to its details page
+		//the account id links to its details page
 		var tdId = document.createElement("td");
 		var link = document.createElement("a");
 		link.setAttribute("href", "accountTransactions.html?id=" + accounts[i].id);
@@ -113,9 +111,9 @@ function generateAccountList(){
 	}
 }
 
-// shows the latest 5 transactions across all accounts
+//shows the latest 5 transactions across all accounts
 function generateRecentActivity(){
-	// newest first
+	//newest first
 	recent.sort(function(a, b){
 		return b.transaction_date.localeCompare(a.transaction_date);
 	});
@@ -125,7 +123,7 @@ function generateRecentActivity(){
 
 	for(var i=0; i<5 && i<recent.length; i++){
 		var t = recent[i];
-		// withdrawals get a minus sign in front
+		//withdrawals get a minus sign in front
 		var sign = (t.transaction_type == "deposit") ? "" : "-";
 
 		var tr = document.createElement("tr");
